@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $n,m$ with $2\\le m<n$ and every real $p$ with $0<p<1$, consider the following complete-graph coloring game.",
+      "id": "parameters",
+      "lean_fragment": "∀ (n m : ℕ) (p : ℝ), 2 ≤ m → m < n → 0 < p → p < 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The referee gives Alice and Bob an ordered pair of inputs $(x,y)\\in[n]^2$, with $[n]=\\{0,\\ldots,n-1\\}$. Each diagonal pair has probability $p/n$, and each off-diagonal pair has probability $(1-p)/(n(n-1))$.",
+      "id": "ordered-inputs",
+      "lean_fragment": "Finset.univ.sum fun x : Fin n =>\n        Finset.univ.sum fun y : Fin n =>\n          (if x = y then p / (n : ℝ) else (1 - p) / ((n : ℝ) * ((n : ℝ) - 1))) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Without communicating after receiving their inputs, the players return colors $a,b\\in[m]$. They win exactly when $(x=y)\\iff(a=b)$.",
+      "id": "winning-probability",
+      "lean_fragment": "(Finset.univ.sum fun i : Fin dA =>\n              Finset.univ.sum fun j : Fin dB =>\n                if (x = y) ↔ (colorA x i = colorB y j) then\n                  Complex.normSq (Finset.univ.sum fun u : Fin dA =>\n                    Finset.univ.sum fun v : Fin dB => A x i u * B y j v * ψ u v)\n                else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\omega_q(n,m,p)$ be the supremum of the winning probabilities of quantum strategies with any finite local dimensions, a shared bipartite pure state and a local projective measurement with $m$ labeled outcomes for each input.",
+      "id": "comparison-model",
+      "lean_fragment": "let orthonormalColumns := fun {d r : ℕ} (M : Fin d → Fin r → ℂ) =>\n      ∀ j k : Fin r,\n        Finset.univ.sum (fun i : Fin d => star (M i j) * M i k) =\n          if j = k then 1 else 0\n    let isStrategy := fun {dA dB : ℕ} (ψ : Fin dA → Fin dB → ℂ)\n        (A : Fin n → Fin dA → Fin dA → ℂ) (B : Fin n → Fin dB → Fin dB → ℂ) =>\n      (Finset.univ.sum fun i : Fin dA =>\n        Finset.univ.sum fun j : Fin dB => Complex.normSq (ψ i j)) = 1 ∧\n      (∀ x : Fin n, orthonormalColumns (A x)) ∧\n      (∀ y : Fin n, orthonormalColumns (B y))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the restricted strategy, each player applies a real orthogonal matrix for their input, measures in the computational basis and assigns each coordinate outcome a color. The assignment may depend on the player's input. Grouping basis outcomes with the same color implements a projective measurement with the specified color labels.",
+      "id": "color-grouping",
+      "lean_fragment": "let value := fun {dA dB : ℕ} (ψ : Fin dA → Fin dB → ℂ)\n        (A : Fin n → Fin dA → Fin dA → ℂ) (B : Fin n → Fin dB → Fin dB → ℂ)\n        (colorA : Fin n → Fin dA → Fin m) (colorB : Fin n → Fin dB → Fin m) =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a normalized pure state with squared Schmidt coefficients $\\lambda_k$, its entanglement in ebits is $-\\sum_k\\lambda_k\\log_2\\lambda_k$, with $0\\log_2 0=0$.",
+      "id": "schmidt-entropy",
+      "lean_fragment": "let sameEntanglement := fun {dA dB : ℕ} (ψ : Fin dA → Fin dB → ℂ) =>\n      ∃ (r : ℕ) (weights : Fin r → ℝ) (left : Fin dA → Fin r → ℂ)\n        (right : Fin dB → Fin r → ℂ),\n        (∀ k : Fin r, 0 ≤ weights k) ∧ Finset.univ.sum weights = 1 ∧\n        orthonormalColumns left ∧ orthonormalColumns right ∧\n        (∀ (i : Fin dA) (j : Fin dB),\n          ψ i j = Finset.univ.sum (fun k : Fin r =>\n            Complex.ofReal (Real.sqrt (weights k)) * left i k * right j k)) ∧\n        -(Finset.univ.sum fun k : Fin r => weights k * Real.log (weights k)) /\n          Real.log 2 = Real.log (m : ℝ) / Real.log 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reference amount comes from the $m$-dimensional maximally entangled state used by the authors.",
+      "id": "benchmark-amount",
+      "lean_fragment": "-(Finset.univ.sum fun k : Fin r => weights k * Real.log (weights k)) /\n          Real.log 2 = Real.log (m : ℝ) / Real.log 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Can Alice and Bob attain $\\omega_q(n,m,p)$ with a shared pure state having exactly $\\log_2 m$ ebits of entanglement and only real orthogonal local transformations before measurement?",
+      "id": "real-orthogonal-witness",
+      "lean_fragment": "∃ (dA dB : ℕ) (ψ : Fin dA → Fin dB → ℂ)\n      (A : Fin n → Fin dA → Fin dA → ℂ) (B : Fin n → Fin dB → Fin dB → ℂ)\n      (colorA : Fin n → Fin dA → Fin m) (colorB : Fin n → Fin dB → Fin m),\n      isStrategy ψ A B ∧ sameEntanglement ψ ∧\n      (∀ (x : Fin n) (i j : Fin dA), (A x i j).im = 0) ∧\n      (∀ (y : Fin n) (i j : Fin dB), (B y i j).im = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Can Alice and Bob attain $\\omega_q(n,m,p)$ with a shared pure state having exactly $\\log_2 m$ ebits of entanglement and only real orthogonal local transformations before measurement?",
+      "id": "attains-general-value",
+      "lean_fragment": "∀ (eA eB : ℕ) (φ : Fin eA → Fin eB → ℂ)\n        (U : Fin n → Fin eA → Fin eA → ℂ) (V : Fin n → Fin eB → Fin eB → ℂ)\n        (colorU : Fin n → Fin eA → Fin m) (colorV : Fin n → Fin eB → Fin m),\n        isStrategy φ U V → value φ U V colorU colorV ≤ value ψ A B colorA colorB",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0d91b3244d72cc1e0b400cc0c75988a8b6be759e",
+  "reading": {
+    "en": {
+      "contribution": "The entry formulates attainment for every game in the stated parameter range. It compares all finite-dimensional quantum strategies with a real orthogonal witness whose pure-state entropy in ebits equals the base-two logarithm of the number of colors.",
+      "credit": "Will Bolduc and Michael Jennings define the game, provide the reference maximally entangled strategy and pose the real orthogonal attainability question in the final paragraph of their open problems subsection.",
+      "motivation": "The authors use a maximally entangled state with local dimension equal to the number of colors and complex unitary operations. Their simulations suggest that real orthogonal operations might reach the general quantum value at the same entanglement cost.",
+      "statement": "For every pair of integers $n,m$ with $2\\le m<n$ and every real $p$ with $0<p<1$, consider the following complete-graph coloring game. The referee gives Alice and Bob an ordered pair of inputs $(x,y)\\in[n]^2$, with $[n]=\\{0,\\ldots,n-1\\}$. Each diagonal pair has probability $p/n$, and each off-diagonal pair has probability $(1-p)/(n(n-1))$. Without communicating after receiving their inputs, the players return colors $a,b\\in[m]$. They win exactly when $(x=y)\\iff(a=b)$.\n\nLet $\\omega_q(n,m,p)$ be the supremum of the winning probabilities of quantum strategies with any finite local dimensions, a shared bipartite pure state and a local projective measurement with $m$ labeled outcomes for each input.\n\nCan Alice and Bob attain $\\omega_q(n,m,p)$ with a shared pure state having exactly $\\log_2 m$ ebits of entanglement and only real orthogonal local transformations before measurement?",
+      "title": "Can real orthogonal strategies attain the quantum value of complete-graph coloring with the same entanglement?"
+    },
+    "zh": {
+      "contribution": "题面对论文范围内每个博弈提出可达性问题，将实正交见证与所有有限维量子策略比较。见证纯态的纠缠比特数等于颜色数的以二为底的对数。",
+      "credit": "Will Bolduc 与 Michael Jennings 定义该博弈，给出最大纠缠的参照策略，并在开放问题小节末段提出等量纠缠下的实正交可达性问题。",
+      "motivation": "作者用局部维数等于颜色数的最大纠缠态及局部复酉操作构造量子策略。数值模拟提示，局部实正交操作可能用同样多的共享纠缠达到一般量子值。",
+      "statement": "对每组满足 $2\\le m<n$ 的整数 $n,m$ 和每个满足 $0<p<1$ 的实数 $p$，考虑下述完全图着色博弈。裁判向 Alice 和 Bob 分别给出有序输入对 $(x,y)\\in[n]^2$，其中 $[n]=\\{0,\\ldots,n-1\\}$。每个对角输入对的概率为 $p/n$，每个非对角输入对的概率为 $(1-p)/(n(n-1))$。两位玩家收到输入后不能通信，各自输出颜色 $a,b\\in[m]$。当且仅当 $(x=y)\\iff(a=b)$ 时获胜。\n\n令 $\\omega_q(n,m,p)$ 为所有量子策略的获胜概率上确界。策略可以使用任意有限局部维数和一个共享双体纯态。每位玩家对各自的每个输入施行一次具有 $m$ 个颜色标签的局部投影测量。\n\n两位玩家能否共享一个恰含 $\\log_2 m$ 个纠缠比特的纯态，并在测量前仅施行实正交局部变换，从而达到 $\\omega_q(n,m,p)$？",
+      "title": "实正交策略能否用等量纠缠达到完全图着色博弈的量子最优值？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-062557-7FC7-RealOrthogonalQuantumStrategiesForCompleteGraphColoring",
+  "review_scope": {
+    "boundary_cases": "The size condition gives positive input denominators. Normalization excludes empty state spaces. Empty color groups give zero projectors and zero Schmidt weights contribute zero entropy.",
+    "correspondence": {
+      "conclusion": "For each admissible game, a real orthogonal strategy at the benchmark entanglement attains the general finite-dimensional quantum value.",
+      "correspondence": "The witness lies in the comparison class and its winning probability bounds all class members from above, so it attains the supremum.",
+      "definitions": "The game has an ordered referee distribution and a win relation on inputs and outputs. Local basis coordinates carry color labels and pure-state entanglement is the entropy of the Schmidt probabilities in ebits.",
+      "hypotheses": "There are at least two colors and strictly more vertices than colors. The equal-input probability lies strictly between zero and one. Strategies use finite local dimensions and a normalized shared pure state.",
+      "reviewer": "site-review-ybejZRU4IKDI7TM7oQ_wXLHpQ0jF5DQoOpsJb-W_c2Q",
+      "scope": "The final open paragraph uses the general game domain. Minimum entanglement and low-diagonal optimal strategies are separately proposed questions.",
+      "source_statement": "The final paragraph of Section Five, subsection One asks whether real orthogonal local transformations attain the optimal quantum success probability with the authors’ amount of entanglement."
+    },
+    "dependencies": "The target imports Mathlib. Its local model represents projective measurements by a unitary change of basis and grouping, with Born probabilities computed as squared coordinate moduli.",
+    "domains": "Finite ordinal types index vertices and colors. The two local dimensions are independently finite, shared-state coordinates are complex, and the witness local matrix entries are real.",
+    "nonvacuity": "Three vertices and two colors with diagonal probability one half give an admissible input. Product and reference Bell states with identity operations exhibit feasibility of the strategy and resource predicates.",
+    "preparer": "site-publication-0d91b3244d72cc1e0b400cc0c75988a8b6be759e",
+    "reviewer": "site-review-ybejZRU4IKDI7TM7oQ_wXLHpQ0jF5DQoOpsJb-W_c2Q",
+    "source_sha256": "6429b9c8ac0edfc5e8e02f0194486467285174376477482194503701b7238f08",
+    "target_digest": "ce2f086712f4197bded6d6f39dd179def53bd3188386c953fe751f519e7169c6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Will Bolduc",
+      "Michael Jennings"
+    ],
+    "locator": "Section Five, subsection One, final paragraph, printed page twenty-eight.",
+    "path": "README.md",
+    "prior_credit": "Will Bolduc and Michael Jennings defined the game, supplied the maximally entangled benchmark and posed the question based on numerical simulations.",
+    "revision": "0d91b3244d72cc1e0b400cc0c75988a8b6be759e",
+    "sha256": "6429b9c8ac0edfc5e8e02f0194486467285174376477482194503701b7238f08"
+  },
+  "source_digest": "6429b9c8ac0edfc5e8e02f0194486467285174376477482194503701b7238f08",
+  "sources": {
+    "README.md": {
+      "sha256": "6429b9c8ac0edfc5e8e02f0194486467285174376477482194503701b7238f08"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ) (p : ℝ), 2 ≤ m → m < n → 0 < p → p < 1 →\n    let orthonormalColumns := fun {d r : ℕ} (M : Fin d → Fin r → ℂ) =>\n      ∀ j k : Fin r,\n        Finset.univ.sum (fun i : Fin d => star (M i j) * M i k) =\n          if j = k then 1 else 0\n    let isStrategy := fun {dA dB : ℕ} (ψ : Fin dA → Fin dB → ℂ)\n        (A : Fin n → Fin dA → Fin dA → ℂ) (B : Fin n → Fin dB → Fin dB → ℂ) =>\n      (Finset.univ.sum fun i : Fin dA =>\n        Finset.univ.sum fun j : Fin dB => Complex.normSq (ψ i j)) = 1 ∧\n      (∀ x : Fin n, orthonormalColumns (A x)) ∧\n      (∀ y : Fin n, orthonormalColumns (B y))\n    let sameEntanglement := fun {dA dB : ℕ} (ψ : Fin dA → Fin dB → ℂ) =>\n      ∃ (r : ℕ) (weights : Fin r → ℝ) (left : Fin dA → Fin r → ℂ)\n        (right : Fin dB → Fin r → ℂ),\n        (∀ k : Fin r, 0 ≤ weights k) ∧ Finset.univ.sum weights = 1 ∧\n        orthonormalColumns left ∧ orthonormalColumns right ∧\n        (∀ (i : Fin dA) (j : Fin dB),\n          ψ i j = Finset.univ.sum (fun k : Fin r =>\n            Complex.ofReal (Real.sqrt (weights k)) * left i k * right j k)) ∧\n        -(Finset.univ.sum fun k : Fin r => weights k * Real.log (weights k)) /\n          Real.log 2 = Real.log (m : ℝ) / Real.log 2\n    let value := fun {dA dB : ℕ} (ψ : Fin dA → Fin dB → ℂ)\n        (A : Fin n → Fin dA → Fin dA → ℂ) (B : Fin n → Fin dB → Fin dB → ℂ)\n        (colorA : Fin n → Fin dA → Fin m) (colorB : Fin n → Fin dB → Fin m) =>\n      Finset.univ.sum fun x : Fin n =>\n        Finset.univ.sum fun y : Fin n =>\n          (if x = y then p / (n : ℝ) else (1 - p) / ((n : ℝ) * ((n : ℝ) - 1))) *\n            (Finset.univ.sum fun i : Fin dA =>\n              Finset.univ.sum fun j : Fin dB =>\n                if (x = y) ↔ (colorA x i = colorB y j) then\n                  Complex.normSq (Finset.univ.sum fun u : Fin dA =>\n                    Finset.univ.sum fun v : Fin dB => A x i u * B y j v * ψ u v)\n                else 0)\n    ∃ (dA dB : ℕ) (ψ : Fin dA → Fin dB → ℂ)\n      (A : Fin n → Fin dA → Fin dA → ℂ) (B : Fin n → Fin dB → Fin dB → ℂ)\n      (colorA : Fin n → Fin dA → Fin m) (colorB : Fin n → Fin dB → Fin m),\n      isStrategy ψ A B ∧ sameEntanglement ψ ∧\n      (∀ (x : Fin n) (i j : Fin dA), (A x i j).im = 0) ∧\n      (∀ (y : Fin n) (i j : Fin dB), (B y i j).im = 0) ∧\n      ∀ (eA eB : ℕ) (φ : Fin eA → Fin eB → ℂ)\n        (U : Fin n → Fin eA → Fin eA → ℂ) (V : Fin n → Fin eB → Fin eB → ℂ)\n        (colorU : Fin n → Fin eA → Fin m) (colorV : Fin n → Fin eB → Fin m),\n        isStrategy φ U V → value φ U V colorU colorV ≤ value ψ A B colorA colorB\n",
+    "state": "preparing",
+    "target_digest": "ce2f086712f4197bded6d6f39dd179def53bd3188386c953fe751f519e7169c6"
+  },
+  "target_id": "proposition"
+}
