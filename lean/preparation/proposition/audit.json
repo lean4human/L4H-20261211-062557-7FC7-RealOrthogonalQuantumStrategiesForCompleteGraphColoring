@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain excludes one color, at least as many colors as vertices, and endpoint probabilities.",
+      "clause": "parameters",
+      "conclusion": "The existence and comparison claim is made separately for every admissible game.",
+      "definitions": "The sizes count vertices and colors. The real parameter is the total probability of equal inputs.",
+      "dependencies": "The paper defines the parameter range in Section One, subsection Two.",
+      "hypotheses": "At least two colors, strictly more vertices, and strict interior probability bounds are required.",
+      "nonvacuity": "Three vertices, two colors and a diagonal mass of one half satisfy the four hypotheses.",
+      "quantifiers": "The leading quantifiers range universally over the two sizes and the real diagonal mass.",
+      "scope_and_credit": "Bolduc and Jennings set the game domain. Their final open paragraph adds the real strategy restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equal and unequal classes have respectively the vertex count and the vertex count times its predecessor as sizes.",
+      "clause": "ordered-inputs",
+      "conclusion": "Equal pairs share the diagonal mass equally. Unequal pairs share its complement equally.",
+      "definitions": "The finite ordinal indexes vertices from zero up to one less than the number of vertices.",
+      "dependencies": "The referee distribution is defined in Section One, subsection Two and used in Section Two, subsection One.",
+      "hypotheses": "There are at least three vertices, and both the diagonal mass and its complement are positive.",
+      "nonvacuity": "Summing the per-pair probabilities on the two classes gives total mass one.",
+      "quantifiers": "The two finite sums run independently over Alice’s and Bob’s inputs, including both orders of distinct inputs.",
+      "scope_and_credit": "The ordered referee distribution is shared with the separate classical question of the same authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Losing coordinates contribute zero, and zero-amplitude coordinates carry zero probability.",
+      "clause": "winning-probability",
+      "conclusion": "Exactly equal colors on equal inputs and unequal colors on unequal inputs contribute their Born probabilities.",
+      "definitions": "The sum inside the squared modulus is one coordinate of the state after applying the tensor product of local operations.",
+      "dependencies": "The winning relation and value are defined in Sections One and Two. Section Four specifies local quantum measurement.",
+      "hypotheses": "Each operation depends on its own player’s input, and the shared state is normalized.",
+      "nonvacuity": "A product state with identity operations and the same constant color wins on diagonal inputs.",
+      "quantifiers": "For each ordered input pair the inner sums range over both local coordinate outcomes.",
+      "scope_and_credit": "The authors’ complete-graph coloring game includes both equal-input and distinct-input outcomes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero local dimension admits no normalized state, and an unused color label gives a zero projector.",
+      "clause": "comparison-model",
+      "conclusion": "Changing to a basis adapted to the projectors realizes the original labeled outcome distribution.",
+      "definitions": "Orthonormal columns of a square complex matrix give a unitary. A projective measurement groups a basis of its projection ranges.",
+      "dependencies": "Section Four defines finite pure projective strategies and explains equivalence for the quantum value by purification and dilation.",
+      "hypotheses": "The shared state has squared norm one and each local input is assigned its own square unitary.",
+      "nonvacuity": "A normalized product state with one-dimensional identity matrices and constant color maps belongs to the comparison class.",
+      "quantifiers": "The comparison ranges over both finite dimensions, any shared state and all local matrix families and color labelings.",
+      "scope_and_credit": "The comparison class uses the general quantum strategies of Bolduc and Jennings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A color may receive multiple coordinates or have an empty group, giving the zero projection.",
+      "clause": "color-grouping",
+      "conclusion": "Summing coordinate probabilities by their labels implements the specified projective measurement.",
+      "definitions": "Each labeled event is the orthogonal sum of coordinate projections assigned that color.",
+      "dependencies": "Section Four, subsection One uses computational-basis measurement and subsection Four describes complete projectors.",
+      "hypotheses": "Every coordinate has one color label chosen using only the input to its own player.",
+      "nonvacuity": "Both a constant labeling and the labeling by individual coordinates when dimensions permit are represented.",
+      "quantifiers": "A labeling is defined for every input and every basis coordinate independently for each player.",
+      "scope_and_credit": "This basis encoding implements the source measurement model for the witness and competitors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero Schmidt weights contribute zero, and a rank-zero decomposition cannot satisfy normalization.",
+      "clause": "schmidt-entropy",
+      "conclusion": "The negative sum of weights times their natural logarithms is divided by the natural logarithm of two.",
+      "definitions": "Schmidt probabilities are squared coefficients, so their square roots occur in the state expansion.",
+      "dependencies": "The Bell state in Section Four and the ebit count on printed page twenty-eight fix the benchmark.",
+      "hypotheses": "The weights sum to one and the expansion reconstructs every shared-state coordinate.",
+      "nonvacuity": "The reference Bell state has one equal Schmidt probability per color and gives the required entropy.",
+      "quantifiers": "The witness has a finite Schmidt expansion with two local orthonormal families and nonnegative weights.",
+      "scope_and_credit": "The frozen statement reads the authors’ equal entanglement amount as pure-state Schmidt entropy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness local dimensions may exceed the color count and zero Schmidt probabilities are allowed.",
+      "clause": "benchmark-amount",
+      "conclusion": "The entropy equals exactly the base-two logarithm of the number of colors in ebits.",
+      "definitions": "The reference state has equal Schmidt probabilities indexed by colors.",
+      "dependencies": "Section Four, subsection One gives the state and the penultimate open paragraph gives its ebit amount.",
+      "hypotheses": "The color count is at least two and the witness must satisfy the normalized Schmidt representation.",
+      "nonvacuity": "The reference Bell state with real identity matrices satisfies the resource restrictions for each permitted color count.",
+      "quantifiers": "The entropy equality applies to the single shared witness for each allowed color count.",
+      "scope_and_credit": "The benchmark uses the amount of entanglement explicitly given by the authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The real-entry restriction applies to the matrices, while the normalized state can have complex coordinates.",
+      "clause": "real-orthogonal-witness",
+      "conclusion": "All local operations of the witness are real orthogonal in the basis used for measurement.",
+      "definitions": "The witness matrices have orthonormal columns and real entries, which makes each square matrix real orthogonal.",
+      "dependencies": "The final open paragraph states the real orthogonal condition and Section Four gives the basis-measurement implementation.",
+      "hypotheses": "The same witness satisfies state normalization, the benchmark entropy equality and entrywise reality for both players.",
+      "nonvacuity": "Real identities and the reference Bell state give feasible resource restrictions for each admissible game.",
+      "quantifiers": "The witness fixes one state, both dimensions and both local matrix and labeling families before comparison.",
+      "scope_and_credit": "Bolduc and Jennings report numerical evidence for this independent attainability question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ties are permitted and finite comparison dimensions have no common upper bound.",
+      "clause": "attains-general-value",
+      "conclusion": "The inequality bounds all competitor values above by the witness value. Its membership then gives actual attainment.",
+      "definitions": "The general quantum value is a supremum over the finite-dimensional strategy class containing the witness.",
+      "dependencies": "Section One defines the supremum and Section Four defines the comparison class used in the final open paragraph.",
+      "hypotheses": "Competitors need state normalization and local unitarity, with unrestricted entanglement and complex entries.",
+      "nonvacuity": "The general class contains normalized product strategies and any valid restricted witness.",
+      "quantifiers": "For each allowed game, one restricted witness is chosen before quantifying over every general quantum competitor.",
+      "scope_and_credit": "The authors’ high-diagonal theorem concerns their complex construction. The final paragraph poses real attainability.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d5deff6a07b96ac6c7e01908f185e74b6de564413992c77d07396162ffc8bf45",
+  "repository": "lean4human/L4H-20261211-062557-7FC7-RealOrthogonalQuantumStrategiesForCompleteGraphColoring",
+  "reviewer_operation": "site-review-ybejZRU4IKDI7TM7oQ_wXLHpQ0jF5DQoOpsJb-W_c2Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final open paragraph on printed page twenty-eight, its preceding benchmark paragraph and the definitions in Sections One, Two and Four account for the whole question. The target keeps the game parameters, the ordered referee distribution, both winning cases, the general quantum comparison class, the benchmark pure-state entropy and real orthogonality for both players. Existence of one witness that dominates every competitor expresses attainment for each admissible game.",
+  "source_digest": "6429b9c8ac0edfc5e8e02f0194486467285174376477482194503701b7238f08",
+  "target_id": "proposition"
+}
