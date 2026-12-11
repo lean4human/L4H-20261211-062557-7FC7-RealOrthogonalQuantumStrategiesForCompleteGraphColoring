@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-062557-7FC7-RealOrthogonalQuantumStrategiesForCompleteGraphColoring",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $n,m$ with $2\\le m<n$ and every real $p$ with $0<p<1$, consider the following complete-graph coloring game. The referee gives Alice and Bob an ordered pair of inputs $(x,y)\\in[n]^2$, with $[n]=\\{0,\\ldots,n-1\\}$. Each diagonal pair has probability $p/n$, and each off-diagonal pair has probability $(1-p)/(n(n-1))$. Without communicating after receiving their inputs, the players return colors $a,b\\in[m]$. They win exactly when $(x=y)\\iff(a=b)$.\n\nLet $\\omega_q(n,m,p)$ be the supremum of the winning probabilities of quantum strategies with any finite local dimensions, a shared bipartite pure state and a local projective measurement with $m$ labeled outcomes for each input.\n\nCan Alice and Bob attain $\\omega_q(n,m,p)$ with a shared pure state having exactly $\\log_2 m$ ebits of entanglement and only real orthogonal local transformations before measurement?",
+          "title": "Can real orthogonal strategies attain the quantum value of complete-graph coloring with the same entanglement?",
+          "value": "The question asks whether real orthogonal local operations suffice to reach the unrestricted quantum value while using the same amount of shared entanglement as the authors' strategy."
+        },
+        "zh": {
+          "statement": "对每组满足 $2\\le m<n$ 的整数 $n,m$ 和每个满足 $0<p<1$ 的实数 $p$，考虑下述完全图着色博弈。裁判向 Alice 和 Bob 分别给出有序输入对 $(x,y)\\in[n]^2$，其中 $[n]=\\{0,\\ldots,n-1\\}$。每个对角输入对的概率为 $p/n$，每个非对角输入对的概率为 $(1-p)/(n(n-1))$。两位玩家收到输入后不能通信，各自输出颜色 $a,b\\in[m]$。当且仅当 $(x=y)\\iff(a=b)$ 时获胜。\n\n令 $\\omega_q(n,m,p)$ 为所有量子策略的获胜概率上确界。策略可以使用任意有限局部维数和一个共享双体纯态。每位玩家对各自的每个输入施行一次具有 $m$ 个颜色标签的局部投影测量。\n\n两位玩家能否共享一个恰含 $\\log_2 m$ 个纠缠比特的纯态，并在测量前仅施行实正交局部变换，从而达到 $\\omega_q(n,m,p)$？",
+          "title": "实正交策略能否用等量纠缠达到完全图着色博弈的量子最优值？",
+          "value": "该问题询问实正交局部操作能否在共享纠缠用量与原作者策略相同的条件下达到一般量子策略的最优获胜概率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Will Bolduc",
+          "Michael Jennings"
+        ],
+        "locator": "Section Five, subsection One, final paragraph, printed page twenty-eight.",
+        "path": "README.md",
+        "prior_credit": "Will Bolduc and Michael Jennings defined the game, supplied the maximally entangled benchmark and posed the question based on numerical simulations.",
+        "revision": "0d91b3244d72cc1e0b400cc0c75988a8b6be759e",
+        "sha256": "6429b9c8ac0edfc5e8e02f0194486467285174376477482194503701b7238f08"
+      },
+      "state": "preparing",
+      "target_digest": "ce2f086712f4197bded6d6f39dd179def53bd3188386c953fe751f519e7169c6"
+    }
+  }
 }
