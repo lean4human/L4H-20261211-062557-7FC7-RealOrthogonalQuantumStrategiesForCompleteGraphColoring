@@ -24,6 +24,30 @@
           "value": "该问题询问实正交局部操作能否在共享纠缠用量与原作者策略相同的条件下达到一般量子策略的最优获胜概率。"
         }
       },
+      "review": {
+        "boundary_cases": "The size condition gives positive input denominators. Normalization excludes empty state spaces. Empty color groups give zero projectors and zero Schmidt weights contribute zero entropy.",
+        "correspondence": {
+          "conclusion": "For each admissible game, a real orthogonal strategy at the benchmark entanglement attains the general finite-dimensional quantum value.",
+          "correspondence": "The witness lies in the comparison class and its winning probability bounds all class members from above, so it attains the supremum.",
+          "definitions": "The game has an ordered referee distribution and a win relation on inputs and outputs. Local basis coordinates carry color labels and pure-state entanglement is the entropy of the Schmidt probabilities in ebits.",
+          "hypotheses": "There are at least two colors and strictly more vertices than colors. The equal-input probability lies strictly between zero and one. Strategies use finite local dimensions and a normalized shared pure state.",
+          "reviewer": "site-review-ybejZRU4IKDI7TM7oQ_wXLHpQ0jF5DQoOpsJb-W_c2Q",
+          "scope": "The final open paragraph uses the general game domain. Minimum entanglement and low-diagonal optimal strategies are separately proposed questions.",
+          "source_statement": "The final paragraph of Section Five, subsection One asks whether real orthogonal local transformations attain the optimal quantum success probability with the authors’ amount of entanglement."
+        },
+        "dependencies": "The target imports Mathlib. Its local model represents projective measurements by a unitary change of basis and grouping, with Born probabilities computed as squared coordinate moduli.",
+        "domains": "Finite ordinal types index vertices and colors. The two local dimensions are independently finite, shared-state coordinates are complex, and the witness local matrix entries are real.",
+        "evidence": {
+          "audit_sha256": "f09c64ea09ac28db691001bac58912a1e3302049dc44351dd4aef5bb3f874be9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d5deff6a07b96ac6c7e01908f185e74b6de564413992c77d07396162ffc8bf45"
+        },
+        "nonvacuity": "Three vertices and two colors with diagonal probability one half give an admissible input. Product and reference Bell states with identity operations exhibit feasibility of the strategy and resource predicates.",
+        "preparer": "site-publication-0d91b3244d72cc1e0b400cc0c75988a8b6be759e",
+        "reviewer": "site-review-ybejZRU4IKDI7TM7oQ_wXLHpQ0jF5DQoOpsJb-W_c2Q",
+        "source_sha256": "6429b9c8ac0edfc5e8e02f0194486467285174376477482194503701b7238f08",
+        "target_digest": "ce2f086712f4197bded6d6f39dd179def53bd3188386c953fe751f519e7169c6"
+      },
       "source": {
         "authors": [
           "Will Bolduc",
@@ -35,7 +59,7 @@
         "revision": "0d91b3244d72cc1e0b400cc0c75988a8b6be759e",
         "sha256": "6429b9c8ac0edfc5e8e02f0194486467285174376477482194503701b7238f08"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ce2f086712f4197bded6d6f39dd179def53bd3188386c953fe751f519e7169c6"
     }
   }
