@@ -1,0 +1,371 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={An entanglement obstruction in three-color complete-graph games},pdfauthor={Haobo Ma; The Omega Institute},pdfsubject={Quantum coloring games; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% The title states the result and the question it answers.
+\title{An entanglement obstruction in\\ three-color complete-graph games}
+\author{Haobo Ma\\\small \href{https://orcid.org/0009-0008-4944-977X}{0009-0008-4944-977X}
+\and The Omega Institute\\\small A project of ChronoAI Pte. Ltd., Singapore}
+\date{28 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can real orthogonal measurements attain the quantum value of every complete-graph
+coloring game with $\log_2 m$ ebits for $m$ colors? We give a negative answer
+for three colors. For every $n\ge 10^{18}$ and diagonal probability
+$p=33/(32n+1)$, a regular simplex of Schmidt rank 64 beats every finite
+pure strategy with at most $\log_2 3$ ebits, even with complex measurements.
+A spectral cutoff converts a score comparison into approximate intertwining.
+Rounding compressed projections then forces an integer too close to $65k/64$
+for some $1\le k\le60$. Lean verifies the disproof of the universal assertion.
+\end{abstract}
+
+\section{Introduction}
+A referee sends two players an ordered pair of vertices of the complete
+graph on $n$ vertices. Each diagonal pair has probability $p/n$ and each
+off-diagonal pair has probability $(1-p)/(n(n-1))$. Without communicating,
+each player returns one of $m$ colors. They win when their colors agree
+exactly on equal inputs. We take $2\le m<n$ and $0<p<1$.
+
+A quantum strategy uses a bipartite pure state in finite dimensions and
+a projective measurement for each input on each side. Its entanglement in
+ebits is $-\sum_j w_j\log_2 w_j$ for the squared Schmidt coefficients $w_j$,
+with zero summands at $w_j=0$. The quantum value is the supremum of the
+winning probabilities over these strategies, allowing arbitrary finite
+dimensions. Equivalently one can choose a unitary basis change for each
+input and group its output coordinates by color. An empty group is allowed.
+
+Bolduc and Jennings \cite[\S5.1, p.~28]{bj} ask whether one can attain the
+optimum using real orthogonal basis changes with the entanglement of their
+strategy. We use the formulation in \cite{formal}, which asks for exactly
+$\log_2 m$ ebits for every admissible game. In particular the diagonal
+probability can be small. For comparison, the high-probability optimality
+result of \cite[Theorem~4.4.6]{bj} and the synchronous value in
+\cite[Theorem~7]{mz} do not give the unrestricted value at our parameters.
+A synchronous strategy agrees with certainty on every equal input.
+Mohamed's five-input example \cite[\S4]{om} shows that a simple choice
+between two benchmark scores can already miss a better strategy.
+
+We compare one explicit strategy with a whole class of resource-limited
+competitors. Its score will force a sum of projections to act approximately
+as $65/64$ times the identity on a small subspace. The subspace comes
+from a single color, but the estimate that produces it needs all three.
+
+\section{Main result}
+
+\begin{theorem}\label{thm:main}
+Let $n\ge 10^{18}$ be an integer, $m=3$, $p=33/(32n+1)$ and $r=65/64$.
+A finite strategy with six ebits wins with probability
+\[
+ W_* = 1-p+\frac{1-p}{n(n-1)}r^2 .
+\]
+Every finite pure strategy whose largest squared Schmidt coefficient
+is at least $1/3$ wins with probability strictly less than $W_*$.
+In particular this holds at entanglement at most $\log_2 3$ ebits.
+\end{theorem}
+
+The parameter choice satisfies $n>3$ and $0<p<1$. Taking $n=10^{18}$
+already disproves the assertion. The theorem allows complex measurements
+throughout and leaves the unrestricted value and its attainment undetermined.
+
+In fact the frozen model allows a complex shared state and enlargement of
+the local spaces. The restriction to real basis changes alone then costs
+nothing. Locally embed $z$ as $Vz=(z,-iz)/\sqrt{2}$. For a unitary $A+iB$
+with real $A,B$, the real orthogonal matrix
+$\left(\begin{smallmatrix}A&-B\\B&A\end{smallmatrix}\right)$ sends $Vz$
+to $V((A+iB)z)$. Copy each coordinate label to both halves. The
+embedding is a complex-linear isometry, so applying it on both sides
+preserves the Schmidt weights and all grouped output probabilities.
+The obstruction in Theorem~\ref{thm:main} concerns the entropy budget.
+
+\subsection{Agreement score and the simplex}
+Represent the state by its coefficient matrix $S$, with
+$q(S)=1$ where $q(Z)=\operatorname{Tr}(Z^*Z)$.
+Write $\langle Z,T\rangle=\operatorname{Re}\operatorname{Tr}(Z^*T)$.
+For color $a$ and inputs $i,j$, use Alice's projector $P_i^a$ and the
+\emph{transpose} $R_j^a$ of Bob's projector. The transpose is again an
+orthogonal projector. The coefficient matrix after both projections is
+$P_i^a S R_j^a$, so the agreement probability is
+$c_{ij}=\sum_a q(P_i^a S R_j^a)$. Set
+\[
+ \xi=\sum_i c_{ii},\quad \mu=\sum_{i,j}c_{ij},\quad
+ \nu=2r\xi-\mu,\qquad \beta=\frac{1-p}{n(n-1)}.
+\]
+The win probability is $1-p+(p/n+\beta)\xi-\beta\mu=1-p+\beta\nu$
+because $1+p(n-1)/(1-p)=65/32$. Thus a larger score $\nu$ wins more often.
+
+We enlarge the five-vector construction in \cite{small}. In dimension 65
+let $H=I-\mathbf{1}\mathbf{1}^{T}/65$ and $S_*=H/8$.
+The rank-64 projection $H$ gives $q(S_*)=1$ and 64 equal nonzero Schmidt
+weights $1/64$. For the first 65 inputs use
+$P_i=rHe_i e_i^T H$ with $e_i$ the coordinate vectors, and for every
+other input put $P_i=0$. Indeed $\|He_i\|^2=64/65$, so the active $P_i$
+are rank-one projections and $\sum_i P_i=rH$.
+Use $(P_i,I-P_i,0)$ for Alice and $(P_j,0,I-P_j)$ for Bob. Each triple
+can be measured in a real orthonormal basis. Distinct default colors mean
+only the first color can agree. Since $P_iH=HP_i=P_i$,
+\[
+ \xi=\frac{65}{64}=r,\qquad
+ \mu=\langle S_*,(rH) S_* (rH)\rangle=r^2,\qquad \nu=r^2.
+\]
+It remains to rule out this score or better for the competitors.
+
+\subsection{Splitting the state for one color}
+Fix a color $a$ and suppress it on the projectors. Write
+\[
+ X=\sum_i P_i,\qquad Y=\sum_i R_i,\qquad
+ \xi_a=\sum_i q(P_i S R_i),\qquad
+ \mu_a=\langle S,XSY\rangle .
+\]
+Idempotence and cyclicity of trace show that $\mu_a=\sum_{i,j}q(P_i S R_j)$.
+Both $X$ and $Y$ have spectrum in $[0,n]$.
+The exact equality argument in \cite[lemmas \texttt{estimate} and
+\texttt{critical}]{df} motivates keeping a squared error when bounding
+$\xi_a$. We use a split depending on both spectra.
+
+For any decomposition $S=U+V$, put $A=P_iU+VR_i$ and $W=P_i S R_i$.
+Since $P_i A R_i=W$, we have $q(W)\le q(A)$. The parallelogram law gives
+\begin{equation}\label{eq:split}
+ q(P_iU-VR_i)+q(P_i S R_i)\le 2q(P_iU)+2q(VR_i).
+\end{equation}
+Use an eigenbasis of $X$ on the left and one of $Y$ on the right,
+independently for this color. Sums over $x,y$ count coordinates with
+multiplicity. Put $s=x+y$ and for $s>0$ set
+\[
+ u=y/s,\quad v=x/s,\quad h=2xy/s,\quad g=2rh-xy.
+\]
+At $s=0$ take $(u,v,h,g)=(1,0,0,0)$. Let $U_{xy}=uS_{xy}$ and
+$V_{xy}=vS_{xy}$ in these bases. Now $u+v=1$ and
+$2(xu^2+yv^2)=h$. Summing \eqref{eq:split} and using
+$\mu_a=\sum_{x,y}xy|S_{xy}|^2$ yields
+\begin{equation}\label{eq:slack}
+ 2r\xi_a-\mu_a+2r\sum_i q(P_iU-VR_i)
+ \le \sum_{x,y}g|S_{xy}|^2 .
+\end{equation}
+
+\subsection{A cutoff with a summable error}
+The bound $g\le r^2$ on its own would allow $r^2$ for \emph{each} color.
+To avoid that loss, compare the cutoff to a linear function of the two
+spectra. The linear functions will sum to the identity on $S$.
+
+\begin{lemma}\label{lem:cut}
+For $0\le x,y\le n$, set $c=\mathbf{1}_{s\le16}$, $t=s/n$ and
+$B=r^2(1-t+32/n)-g$. Then
+\begin{align}
+ (c-1+t)^2 &\le B, \label{eq:close}\\
+ c^2\big((x-r)^2+(y-r)^2\big)+x(c-2u)^2+y(c-2v)^2
+   &\le 4096 B. \label{eq:control}
+\end{align}
+\end{lemma}
+\begin{proof}
+Put $d=s/2-h\ge0$. Since $sh=2xy$,
+\[
+ D:=r^2-g=(r-h)^2+hd,\qquad
+ x(c-2u)^2+y(c-2v)^2=sc^2-4ch+2h .
+\]
+These identities also hold at the origin. If $s\le16$ then
+$B\ge D+t\ge t^2$, since $32/n\ge2t$, $r\ge1$ and $t\le1$.
+We have $d\le32D$. Indeed $h\ge1/4$ gives $d\le4D$, while
+$h<1/4$ gives $D\ge9/16$ and $d\le16$. Using $(x-y)^2=2sd$,
+the left side of \eqref{eq:control} is
+\[
+ sd+2(s/2-r)^2+2d
+ \le 18d+4d^2+4(r-h)^2\le 82d+4D\le4096B.
+\]
+
+If $s>16$, then $c=0$, $h\le xy/8$ and $g\le-xy/2$ since $r\le2$.
+We claim $B\ge(1-t)^2+xy/4$. For $t\le1$ this follows from
+$r^2(1-t)\ge(1-t)^2$. For $1<t\le2$, expanding
+$(n-x)(n-y)\ge0$ gives $xy\ge n^2(t-1)$. Thus
+$xy/4\ge5(t-1)\ge r^2(t-1)+(t-1)^2$, proving the claim.
+The left side of \eqref{eq:control} is now $2h\le xy/4$.
+\end{proof}
+
+In our two eigenbases form $C_a$ with entries $cS_{xy}$, and return it to
+the original bases before adding different colors. Define
+\[
+ O_a=S-(XS+SY)/n,\qquad
+ E_a=r^2(\langle S,O_a\rangle+32/n)-(2r\xi_a-\mu_a).
+\]
+By \eqref{eq:slack},
+\[
+ E_a\ge \sum_{x,y} B|S_{xy}|^2+2r\sum_i q(P_iU-VR_i).
+\]
+In particular $E_a\ge0$. Write $C=C_a$. Coordinatewise truncation gives
+$q(C)\le1$, and \eqref{eq:close} gives $q(C-O_a)\le E_a$.
+Multiplying \eqref{eq:control} by $|S_{xy}|^2$ and summing gives
+\begin{align*}
+ q((X-rI)C)+\sum_i\big(q(P_i(C-2U))+q((C-2V)R_i)\big)
+ &\le 4096\sum_{x,y} B|S_{xy}|^2 .
+\end{align*}
+Here we dropped the nonnegative right spectral error. Since
+\[
+ P_iC-CR_i=P_i(C-2U)-(C-2V)R_i+2(P_iU-VR_i),
+\]
+Cauchy--Schwarz on the three summands, together with $4\le4096(2r)$,
+yields
+\begin{equation}\label{eq:controlC}
+ q((X-rI)C)\le4096E_a,\qquad
+ \sum_i q(P_i C-C R_i)\le12288E_a .
+\end{equation}
+
+\subsection{From a large Schmidt weight to an integer}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose a competing strategy with largest Schmidt weight at least $1/3$
+has $\nu\ge r^2$. Completeness gives $\sum_a X_a=nI$ and
+$\sum_a Y_a=nI$. With three colors this implies $\sum_a O_a=S$.
+Consequently
+\[
+ 0\le\sum_a E_a=r^2(1+96/n)-\nu\le384/n,\qquad
+ q\Big(\sum_a C_a-S\Big)\le 3\sum_a E_a\le1152/n.
+\]
+Choose a unit row $z$ with $q(zS)\ge1/3$, using a top left singular vector
+of $S$. If all $q(zC_a)<1/36$, the triangle inequality would give
+$\|zS\|_2<1/2+\sqrt{1152/n}<1/\sqrt{3}$. Fix a color with
+$q(zC_a)\ge1/36$ and again write $C=C_a$, $X=X_a$.
+
+The positive matrix $M=CC^*$ has trace at most one and largest eigenvalue
+at least $1/36$. At most 60 eigenvalues, with multiplicities, are at least
+$1/60$. Partition $[1/60,1/60+60/6000)$ into 60 half-open intervals of
+length $\delta=1/6000$. The largest eigenvalue lies strictly above them all,
+so at least one interval $[b,b+\delta)$ is empty. Let $J$ project onto the
+eigenvalues at least $b+\delta$. Its rank $k$ satisfies $1\le k\le60$,
+and its spectrum in $M$ is separated from the remaining eigenvalues by
+at least $\delta$.
+
+We now estimate $\tau=\operatorname{Tr}(JXJ)$ twice. First, in an
+orthonormal eigenbasis $(e_j)$ for $M$ with eigenvalues $\lambda_j$,
+\[
+ \sum_j \lambda_j \|(X-rI)e_j\|^2=q((X-rI)C)
+ \le 4096\cdot384/n\le 1{,}600{,}000/10^{18}.
+\]
+On the selected subspace $\lambda_j\ge1/60$. Cauchy--Schwarz on its
+diagonal entries gives
+\[
+ |\tau-kr|\le\sqrt{60k\cdot1{,}600{,}000/10^{18}}\le0.001.
+\]
+
+Second, write $D_i=P_iC-CR_i$. The identity
+$[P_i,M]=D_iC^*-CD_i^*$ and $\|C\|_{\rm op}\le1$ give
+\[
+ \sum_i q([P_i,M])\le4\sum_i q(D_i)
+ \le 4\cdot12288\cdot384/n\le 19{,}000{,}000/10^{18}.
+\]
+For $T_i=JP_iJ$ restricted to $\operatorname{ran}J$, idempotence of $P_i$
+and the spectral gap give
+\[
+ \operatorname{Tr}(T_i-T_i^2)
+ =q((I-J)P_iJ)\le \delta^{-2} q([P_i,M]).
+\]
+Indeed the corresponding entries in the commutator are multiplied by
+eigenvalue differences of magnitude at least $\delta$. Each eigenvalue
+$w$ of $T_i$ belongs to $[0,1]$ and is within $2w(1-w)$ of an integer.
+Rounding and summing over all eigenvalues and inputs gives an integer $l$
+with
+\[
+ |\tau-l|\le 2\delta^{-2}\cdot19{,}000{,}000/10^{18}=0.001368 .
+\]
+Thus $|65k/64-l|\le0.002368<1/64$, impossible for $1\le k\le60$.
+
+Finally, if all positive Schmidt weights were below $1/3$, their weighted
+average of $-\log_2 w_j$ would exceed $\log_2 3$. This proves the
+entanglement assertion, including the endpoint.
+\end{proof}
+
+\section{Verification and contributions}
+The fixed question \cite{formal} quantifies over both local dimensions,
+the state, basis changes and color assignments. In the
+\href{https://github.com/lean4human/L4H-20261211-062557-7FC7-RealOrthogonalQuantumStrategiesForCompleteGraphColoring/tree/1722ae979342565789c5a193807535bafeaa4513/lean/proofs/proposition/Modules}{Lean modules},
+\texttt{ScoreBridge} implements the probability conversion,
+\texttt{LowScalar} and \texttt{Truncate} handle the cutoff, and
+\texttt{Selection} and \texttt{Obstruction} give the trace contradiction.
+The theorem \texttt{LW.beats} handles $n\ge10^{18}$ and the large
+Schmidt weight condition. The final declaration
+\texttt{wishpool\_disproof} uses the entropy bound and $n=10^{18}$.
+The \href{https://github.com/lean4human/L4H-20261211-062557-7FC7-RealOrthogonalQuantumStrategiesForCompleteGraphColoring/releases/tag/paper-proof-pr-3-1722ae979342565789c5a193807535bafeaa4513}{verification record}
+reports acceptance by the Lean kernel and NanoDa with Lean 4.35.0,
+Mathlib revision \texttt{56a005855ea1}, and the standard axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The checks cover the formal statement. The interpretation of the question,
+the exposition and the assessment of prior work remain the authors' responsibility.
+
+\paragraph{Methods and contributions.}
+Haobo Ma used Codex (GPT-6) through Lean4Human to select the problem,
+construct and formalize the counterexample, check it and write this note.
+The Heca research workflow automated these steps. The proof agent developed
+the cutoff and matrix estimates, selected the spectral subspace, linked
+the entropy bound, realized the simplex, assembled the proof and drafted
+the manuscript. The coordinating agent contributed the explicit constants,
+projection rounding, measurement and score identities, and a separate
+replay of the same proof. The agents used the Lean4Human Auto and Prove
+skills (versions 2.18.8 and 2.18.9), with PR Paper 2.18.9 for the note.
+
+The Omega Institute's research workflow supplied the formal analysis
+through these agents, including the comparison against arbitrary finite
+dimensions and the check that a large Schmidt weight rules out the
+simplex score. This is one joint calculation. The Omega Institute is a
+project of ChronoAI Pte. Ltd., Singapore, without separate legal personality.
+Lean4Human provided the problem registry and verification infrastructure.
+Use of the platform implies no general endorsement.
+
+\paragraph{Responsibility and correspondence.}
+The authors share academic responsibility. Haobo Ma
+(GitHub \href{https://github.com/ElonSG}{ElonSG}) is the submitting and
+corresponding author, confirms the right to submit this material and is
+responsible for fidelity to the proof, source attribution and corrections.
+Please send questions or corrections through the
+\href{https://github.com/lean4human/L4H-20261211-062557-7FC7-RealOrthogonalQuantumStrategiesForCompleteGraphColoring/issues}{topic repository}.
+The submission authorizes Lean4Human to archive this edition's PDF and
+source on Zenodo through the platform's publishing account under CC BY 4.0.
+
+\begin{thebibliography}{9}
+\bibitem{bj} Will Bolduc and Michael Jennings,
+\emph{Quantum Coloring Games on Complete Graphs},
+\href{https://arxiv.org/pdf/2611.19002v1}{arXiv:2611.19002v1} (2026).
+\bibitem{mz} H. Ma and W. Zhang,
+\emph{Classical optima in Bolduc and Jennings's coloring game beyond
+the binary case of Ambainis et al.},
+\href{https://doi.org/10.5281/zenodo.25601883}{doi:10.5281/zenodo.25601883}
+(2026).
+\bibitem{om} O. Mohamed,
+\emph{Quantum values of the complete-graph colouring game below the
+synchronous threshold},
+\href{https://github.com/omar7550/quantum-exact-certificates/blob/f93d194a4366084f0190ffae65ef57dbcb9a51df/coloring-game-quantum-value/paper/note.tex#L164-L258}{version f93d194a4366} (2026).
+\bibitem{small} ElonSG, \emph{A second point forces two ebits in the
+commuting-average class}, \href{https://github.com/lean4human/L4H-20261211-062556-7FC6-OptimalQuantumStrategiesForLowDiagonalCompleteGraphColoring/issues/2#issuecomment-8131157352}{Lean4Human 7FC6, discussion 2} (2026).
+\bibitem{df} ElonSG, \emph{Minimum entanglement for complete graph coloring},
+\href{https://github.com/lean4human/L4H-20261211-062911-DF5C-MinimumEntanglementForCompleteGraphColoring/blob/701e69ce17172298e8405930341add763a76a309/lean/proofs/proposition/Modules/DF5C.lean#L157-L195}{Lean4Human DF5C, module DF5C, lines 157--195} (2026).
+\bibitem{formal} Lean4Human 7FC7,
+\href{https://github.com/lean4human/L4H-20261211-062557-7FC7-RealOrthogonalQuantumStrategiesForCompleteGraphColoring/blob/1722ae979342565789c5a193807535bafeaa4513/lean/targets/proposition/Target.lean}{fixed proposition}
+and \href{https://github.com/lean4human/L4H-20261211-062557-7FC7-RealOrthogonalQuantumStrategiesForCompleteGraphColoring/blob/1722ae979342565789c5a193807535bafeaa4513/lean/proofs/proposition/Solution.lean}{ElonSG's Lean disproof},
+\href{https://github.com/lean4human/L4H-20261211-062557-7FC7-RealOrthogonalQuantumStrategiesForCompleteGraphColoring/pull/3}{contribution 3}, commit \texttt{1722ae979342} (2026).
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and ChronoAI Pte. Ltd.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative
+Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
+% Lean4Human-Zenodo-v1 {"title":"An entanglement obstruction in three-color complete-graph games","abstract":"Can real orthogonal measurements attain the quantum value of every complete-graph coloring game with log2(m) ebits for m colors? We give a negative answer for three colors. For every n >= 10^18 and diagonal probability p = 33/(32n+1), a regular simplex of Schmidt rank 64 beats every finite pure strategy with at most log2(3) ebits, even with complex measurements. A spectral cutoff converts a score comparison into approximate intertwining. Rounding compressed projections then forces an integer too close to 65k/64 for some 1 <= k <= 60. Lean verifies the disproof of the universal assertion.","authors":[{"given":"Haobo","family":"Ma","orcid":"0009-0008-4944-977X","contribution":"Haobo Ma used Codex via Lean4Human to construct, formalize and verify the three-color counterexample and prepare the manuscript."}],"project_contribution":"The Omega Institute research workflow used the same agents to formalize the comparison in arbitrary finite dimensions and verify the obstruction from a large Schmidt weight.","ai_use":"Haobo Ma used Codex (GPT-6) through Lean4Human. The proof agent automated problem selection with the coordinator, derived the spectral estimates, formalized the counterexample, ran Lean and wrote the note. The coordinator contributed constants, projection rounding, measurement and score conversions and a separate replay. Lean4Human Auto and Prove 2.18.8 and 2.18.9 and PR Paper 2.18.9 were used."}
